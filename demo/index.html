@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KasirPintar AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f3f6f2;--surface:#fff;--fg:#13241b;--muted:#5d6f64;--line:#d9e2da;--accent:#0b6b43;--accent-fg:#fff;--warn:#b45309;--warn-bg:#fdf1de;--bad:#b42318;--bad-bg:#fde8e6;--ok:#0b6b43;--ok-bg:#e1f3e8;--hi:#e9f1e6;
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a13;--surface:#14261c;--fg:#e8f1ea;--muted:#9bb0a3;--line:#24402f;--accent:#5fd39a;--accent-fg:#06281a;--warn:#f0b35c;--warn-bg:#3a2a10;--bad:#ff8b7f;--bad-bg:#3d1713;--ok:#5fd39a;--ok-bg:#12402b;--hi:#1b3427;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a13;--surface:#14261c;--fg:#e8f1ea;--muted:#9bb0a3;--line:#24402f;--accent:#5fd39a;--accent-fg:#06281a;--warn:#f0b35c;--warn-bg:#3a2a10;--bad:#ff8b7f;--bad-bg:#3d1713;--ok:#5fd39a;--ok-bg:#12402b;--hi:#1b3427;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.45;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:18px}h3{font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 12px}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface);width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.brand{font-family:var(--display);font-weight:700;font-size:20px}.brand span{color:var(--accent)}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--hi)}
+.pill.on{background:var(--ok-bg);color:var(--ok)}.pill.off{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border-radius:99px}.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.prod{text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.prod b{font-weight:600}.prod small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{font-family:var(--display);font-size:26px;font-weight:700}
+.muted{color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right}
+.receipt{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--hi);border-radius:6px;padding:10px;margin-top:10px;white-space:pre-wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px}
+.card .v{font-family:var(--display);font-size:22px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:300px;overflow:auto}
+.msg{padding:8px 10px;border-radius:8px;max-width:90%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--accent);color:var(--accent-fg)}.msg.a{background:var(--hi)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.login{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:10px}
+.sw{display:flex;gap:6px;align-items:center;font-weight:600}
+.note{font-size:12px;color:var(--muted)}
+</style>
+</head><body>
+<div class="wrap" id="app"></div>
+<script>
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const $=s=>document.querySelector(s);
+// ---------- data awal (contoh) ----------
+const P=[
+{id:"IND",nama:"Indomie Goreng",harga:3500,modal:2800,stok:60,lt:2,base:14},
+{id:"TEH",nama:"Teh Botol",harga:5000,modal:3500,stok:40,lt:2,base:9},
+{id:"KOP",nama:"Kopi Sachet",harga:2000,modal:1400,stok:8,lt:3,base:11},
+{id:"TLR",nama:"Telur 1 kg",harga:28000,modal:25000,stok:25,lt:2,base:4},
+{id:"MYK",nama:"Minyak 1 L",harga:18000,modal:15500,stok:14,lt:3,base:3},
+{id:"GLA",nama:"Gula 1 kg",harga:17000,modal:15000,stok:30,lt:3,base:3},
+{id:"AIR",nama:"Air Mineral 600 ml",harga:4000,modal:2500,stok:50,lt:2,base:12},
+{id:"ROT",nama:"Roti Tawar",harga:16000,modal:12500,stok:6,lt:2,base:5}];
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+const WK=[1.35,0.9,0.85,0.9,1,1.15,1.3]; // Min..Sab: akhir pekan lebih ramai
+const hist={}; // 56 hari, indeks terakhir = hari ini
+P.forEach((p,i)=>{const r=rng(97+i*31);hist[p.id]=Array.from({length:56},(_,d)=>{const dow=(d+0)%7;return Math.max(0,Math.round(p.base*WK[dow]*(0.8+r()*0.4)))})});
+const DOW=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+// hari ke-55 jatuh pada dow 55%7=6 (Sab); hari berikutnya = Min
+const S={user:null,tab:"kasir",online:true,srv:{stok:{},done:[]},loc:{},out:[],cart:{},sold:{},rcpt:"",chat:[],lastSynced:null,msg:""};
+function reset(){P.forEach(p=>{S.srv.stok[p.id]=p.stok;S.loc[p.id]=p.stok;S.sold[p.id]=0});S.srv.done=[];S.out=[];S.cart={};S.rcpt="";S.lastSynced=null;S.msg=""}
+reset();
+// ---------- inti: transaksi + outbox idempoten (sama dengan kasir_core.py) ----------
+const uid=()=>"k-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function terima(t){ if(!S.online) throw new Error("offline");
+  if(S.srv.done.includes(t.key)) return "DUPLIKAT";
+  t.items.forEach(([id,q])=>S.srv.stok[id]-=q); S.srv.done.push(t.key); return "OK"}
+function flush(){let n=0;for(const e of S.out){if(e.status!=="PENDING")continue;try{terima(e.trx)}catch{break}e.status="SYNCED";S.lastSynced=e.trx;n++}return n}
+const pending=()=>S.out.filter(e=>e.status==="PENDING").length;
+const cartItems=()=>Object.entries(S.cart).filter(([,q])=>q>0).map(([id,q])=>({p:P.find(x=>x.id===id),q}));
+const cartTotal=()=>cartItems().reduce((s,{p,q})=>s+p.harga*q,0);
+function add(id,d){const q=(S.cart[id]||0)+d; if(q<0)return; if(q>S.loc[id]){S.msg="Stok "+P.find(p=>p.id===id).nama+" hanya "+S.loc[id]+". Transaksi ditolak.";render();return}
+  S.msg="";S.cart[id]=q;render()}
+function bayar(){const items=cartItems();if(!items.length)return;const tot=cartTotal();const tunai=+($("#tunai")?.value)||tot;
+  if(tunai<tot){S.msg="Uang tunai kurang "+rp(tot-tunai);render();return}
+  const trx={key:uid(),items:items.map(({p,q})=>[p.id,q]),total:tot,ts:new Date()};
+  items.forEach(({p,q})=>{S.loc[p.id]-=q;S.sold[p.id]+=q});
+  S.out.push({trx,status:"PENDING"});
+  const j=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  S.rcpt="KASIRPINTAR AI  "+j+"\n"+items.map(({p,q})=>(p.nama+" x"+q).padEnd(24)+rp(p.harga*q)).join("\n")+"\n"+"-".repeat(34)+"\n"+"TOTAL".padEnd(24)+rp(tot)+"\n"+"TUNAI".padEnd(24)+rp(tunai)+"\n"+"KEMBALI".padEnd(24)+rp(tunai-tot)+"\nNo: "+trx.key+"\nStatus: "+(S.online?"tersinkron":"MENUNGGU SINKRON (offline)");
+  S.cart={};S.msg="";if(S.online)flush();render()}
+function toggle(){S.online=!S.online;if(S.online){const n=flush();S.msg=n?n+" transaksi dari antrean tersinkron otomatis.":""}render()}
+function kirimGanda(){if(!S.lastSynced||!S.online)return;const r=terima(S.lastSynced);S.msg="Kirim ulang "+S.lastSynced.key+": "+r+" (stok server tidak berubah).";render()}
+// ---------- prediksi ----------
+function forecast(p){const h=hist[p.id];const hari=[];for(let k=1;k<=7;k++){const dow=(55+k)%7;let s=0,c=0;for(let w=1;w<=4;w++){const idx=55+k-7*w;if(idx>=0&&idx<56){s+=h[idx];c++}}hari.push(Math.round(s/c))}
+  const last=h.slice(-28),m=last.reduce((a,b)=>a+b,0)/28,sd=Math.sqrt(last.reduce((a,b)=>a+(b-m)**2,0)/28);
+  const ss=Math.ceil(1.65*sd*Math.sqrt(p.lt)),rop=Math.ceil(m*p.lt)+ss,total=hari.reduce((a,b)=>a+b,0),stok=S.srv.stok[p.id];
+  return{hari,m,sd,ss,rop,total,stok,pesan:stok<=rop?Math.max(0,Math.ceil(total+ss-stok)):0}}
+// ---------- laporan ----------
+const todayQty=p=>hist[p.id][55]+S.sold[p.id];
+const rows=()=>P.map(p=>({p,q:todayQty(p),omzet:todayQty(p)*p.harga,laba:todayQty(p)*(p.harga-p.modal)}));
+const lowStock=()=>P.filter(p=>S.srv.stok[p.id]<=forecast(p).rop);
+function tanya(q){const t=q.toLowerCase(),R=rows();let a;
+  if(/untung|laba/.test(t)){const b=[...R].sort((x,y)=>y.laba-x.laba);a="Produk paling menguntungkan hari ini:\n"+b.slice(0,3).map((r,i)=>(i+1)+". "+r.p.nama+" ("+rp(r.laba)+")").join("\n")}
+  else if(/laris|terjual/.test(t)){const b=[...R].sort((x,y)=>y.q-x.q);a="Paling laris hari ini: "+b.slice(0,3).map(r=>r.p.nama+" ("+r.q+" unit)").join(", ")+"."}
+  else if(/belanja|prediksi|pesan|restock/.test(t)){const L=P.map(p=>({p,f:forecast(p)})).filter(x=>x.f.pesan>0);a=L.length?"Rekomendasi belanja minggu ini:\n"+L.map(x=>"- "+x.p.nama+": pesan "+x.f.pesan+" unit (stok "+x.f.stok+", titik pesan ulang "+x.f.rop+")").join("\n"):"Semua stok aman untuk 7 hari ke depan."}
+  else if(/stok|menipis|habis/.test(t)){const L=lowStock();a=L.length?"Stok menipis (di bawah titik pesan ulang): "+L.map(p=>p.nama+" ("+S.srv.stok[p.id]+")").join(", ")+".":"Tidak ada stok yang menipis."}
+  else if(/omzet|penjualan|pendapatan|hari ini/.test(t)){a="Omzet hari ini "+rp(R.reduce((s,r)=>s+r.omzet,0))+" dengan laba kotor "+rp(R.reduce((s,r)=>s+r.laba,0))+"."}
+  else a="Coba tanya: produk apa yang paling untung, apa yang paling laris, stok apa yang menipis, atau apa yang perlu dibelanjakan.";
+  S.chat.push({u:q},{a});render()}
+// ---------- tampilan ----------
+function head(){return `<div class="top"><div class="brand">Kasir<span>Pintar</span> AI</div><div class="status">
+<span class="pill">${S.user.role==="pemilik"?"Pemilik":"Kasir"}: ${S.user.nama}</span>
+<button id="bOnline" class="pill ${S.online?"on":"off"}" aria-pressed="${S.online}"><span class="dot"></span>${S.online?"Online":"Offline"} (ketuk untuk ganti)</button>
+<span class="pill ${pending()?"warn":""}">Antrean sinkron: ${pending()}</span>
+<button id="bReset">Reset demo</button><button id="bOut">Keluar</button></div></div>`}
+function tabs(){const T=[["kasir","Kasir"],["stok","Stok"]];if(S.user.role==="pemilik")T.push(["dash","Dashboard"],["pred","Prediksi 7 hari"],["ask","Asisten laporan"]);
+  return `<div class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("")}</div>`}
+function vKasir(){const it=cartItems(),tot=cartTotal();
+ return `<div class="grid2"><div class="panel"><h2>Pilih produk</h2><div class="prods">${P.map(p=>`<button class="prod" data-add="${p.id}" ${S.loc[p.id]<1?"disabled":""}><b>${p.nama}</b><span class="num">${rp(p.harga)}</span><small>stok lokal ${S.loc[p.id]}</small></button>`).join("")}</div></div>
+ <div class="panel"><h2>Keranjang</h2>${it.length?it.map(({p,q})=>`<div class="row"><span>${p.nama}</span><span class="num"><button data-add="${p.id}" data-d="-1" aria-label="kurangi">−</button> ${q} <button data-add="${p.id}" aria-label="tambah">+</button> ${rp(p.harga*q)}</span></div>`).join(""):'<p class="muted">Belum ada item. Ketuk produk di kiri.</p>'}
+ <div class="row"><span>Total</span><span class="total num">${rp(tot)}</span></div>
+ <label for="tunai" class="note">Uang tunai (kosong = pas)</label><input id="tunai" type="number" inputmode="numeric" placeholder="${tot||0}">
+ <p><button class="primary" id="bBayar" ${it.length?"":"disabled"}>Bayar tunai &amp; cetak struk</button></p>
+ ${S.msg?`<div class="pill ${/ditolak|kurang/.test(S.msg)?"off":"on"}" style="border-radius:8px">${S.msg}</div>`:""}
+ ${S.rcpt?`<div class="receipt">${S.rcpt}</div>`:""}</div></div>`}
+function vStok(){return `<div class="panel"><h2>Stok</h2><p class="note">Stok server hanya berkurang setelah transaksi tersinkron, dan tepat satu kali per transaksi.</p><div class="tw"><table><thead><tr><th>Produk</th><th class="r">Stok lokal</th><th class="r">Stok server</th><th>Status</th></tr></thead><tbody>${P.map(p=>{const low=S.srv.stok[p.id]<=forecast(p).rop;return `<tr><td>${p.nama}</td><td class="r num">${S.loc[p.id]}</td><td class="r num">${S.srv.stok[p.id]}</td><td><span class="pill ${low?"warn":"on"}">${low?"Menipis":"Aman"}</span></td></tr>`}).join("")}</tbody></table></div>
+ <p><button id="bGanda" ${S.lastSynced&&S.online?"":"disabled"}>Uji kirim ulang transaksi terakhir (idempotensi)</button></p>${S.msg?`<div class="pill on" style="border-radius:8px">${S.msg}</div>`:""}</div>`}
+function vDash(){const R=rows(),om=R.reduce((s,r)=>s+r.omzet,0),lb=R.reduce((s,r)=>s+r.laba,0),top=[...R].sort((a,b)=>b.laba-a.laba)[0],L=lowStock(),mx=Math.max(...R.map(r=>r.laba));
+ return `<div class="panel" style="display:flex;flex-direction:column;gap:14px"><h2>Dashboard pemilik</h2><div class="cards"><div class="card"><div class="muted">Omzet hari ini</div><div class="v num">${rp(om)}</div></div><div class="card"><div class="muted">Laba kotor</div><div class="v num">${rp(lb)}</div></div><div class="card"><div class="muted">Paling untung</div><div class="v">${top.p.nama}</div></div><div class="card"><div class="muted">Stok menipis</div><div class="v">${L.length} produk</div></div></div>
+ <div><h3>Laba per produk hari ini</h3>${R.map(r=>`<div class="row"><span style="flex:0 0 140px">${r.p.nama}</span><span style="flex:1;background:var(--hi);border-radius:4px;height:10px"><span style="display:block;height:10px;border-radius:4px;background:var(--accent);width:${mx?Math.round(r.laba/mx*100):0}%"></span></span><span class="num" style="flex:0 0 96px;text-align:right">${rp(r.laba)}</span></div>`).join("")}</div>
+ <div><h3>Peringatan stok</h3>${L.length?L.map(p=>`<div class="row"><span>${p.nama}</span><span class="pill warn">stok ${S.srv.stok[p.id]} ≤ titik pesan ${forecast(p).rop}</span></div>`).join(""):'<p class="muted">Semua stok aman.</p>'}</div></div>`}
+function vPred(){const base=new Date();const hdr=Array.from({length:7},(_,k)=>DOW[(55+k+1)%7]);
+ return `<div class="panel"><h2>Prediksi penjualan 7 hari</h2><p class="note">Metode: rata-rata hari yang sama selama 4 minggu terakhir pada data penjualan contoh (sintetis). Titik pesan ulang = ⌈rata-rata harian × lead time⌉ + stok pengaman, stok pengaman = 1,65 × σ × √lead time (tingkat layanan 95%).</p><div class="tw"><table><thead><tr><th>Produk</th>${hdr.map(h=>`<th class="r">${h}</th>`).join("")}<th class="r">Total</th><th class="r">Stok</th><th class="r">Titik pesan</th><th>Rekomendasi</th></tr></thead><tbody>${P.map(p=>{const f=forecast(p);return `<tr><td>${p.nama}</td>${f.hari.map(v=>`<td class="r num">${v}</td>`).join("")}<td class="r num">${f.total}</td><td class="r num">${f.stok}</td><td class="r num">${f.rop}</td><td>${f.pesan?`<span class="pill warn">Pesan ${f.pesan}</span>`:'<span class="pill on">Aman</span>'}</td></tr>`}).join("")}</tbody></table></div></div>`}
+function vAsk(){return `<div class="panel"><h2>Asisten laporan</h2><p class="note">Prototipe berbasis aturan kata kunci pada data milik pemilik. Pada rancangan penuh dihubungkan ke LLM dengan konteks terbatas.</p><div class="chat">${S.chat.length?S.chat.map(m=>m.u?`<div class="msg u">${m.u}</div>`:`<div class="msg a">${m.a}</div>`).join(""):'<div class="muted">Belum ada pertanyaan.</div>'}</div>
+ <div class="chips">${["Produk apa yang paling untung?","Apa yang paling laris hari ini?","Stok apa yang menipis?","Apa yang perlu dibelanjakan?"].map(q=>`<button data-q="${q}">${q}</button>`).join("")}</div>
+ <form id="fAsk" style="display:flex;gap:8px;margin-top:10px"><input id="qIn" placeholder="Tulis pertanyaan…" aria-label="Pertanyaan"><button class="primary">Kirim</button></form></div>`}
+function vLogin(){return `<div class="panel login"><div class="brand">Kasir<span>Pintar</span> AI</div><p class="muted" style="margin:0">Prototipe demo UAS MPPL, Kelompok 5. Pilih akun contoh dan masukkan kata sandi.</p>
+ <label for="em">Email</label><select id="em"><option value="kasir">kasir@toko.id (Kasir)</option><option value="pemilik">pemilik@toko.id (Pemilik)</option></select>
+ <label for="pw">Kata sandi</label><input id="pw" type="password" value="rahasia123" autocomplete="off"><button class="primary" id="bLogin">Masuk</button><div id="err"></div><p class="note">Kata sandi contoh: rahasia123</p></div>`}
+function render(){const a=$("#app");
+ if(!S.user){a.innerHTML=vLogin();$("#bLogin").onclick=()=>{if($("#pw").value!=="rahasia123"){$("#err").innerHTML='<span class="pill off">Email atau kata sandi salah</span>';return}const r=$("#em").value;S.user={role:r,nama:r==="kasir"?"Sari":"Bu Rina"};S.tab="kasir";render()};return}
+ if(S.user.role==="kasir"&&!["kasir","stok"].includes(S.tab))S.tab="kasir";
+ const v={kasir:vKasir,stok:vStok,dash:vDash,pred:vPred,ask:vAsk}[S.tab]();
+ a.innerHTML=head()+tabs()+v;
+ $("#bOnline").onclick=toggle;$("#bReset").onclick=()=>{reset();S.chat=[];render()};$("#bOut").onclick=()=>{S.user=null;render()};
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.msg="";render()});
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add,+(b.dataset.d||1)));
+ $("#bBayar")&&($("#bBayar").onclick=bayar);$("#bGanda")&&($("#bGanda").onclick=kirimGanda);
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>tanya(b.dataset.q));
+ $("#fAsk")&&($("#fAsk").onsubmit=e=>{e.preventDefault();const q=$("#qIn").value.trim();if(q)tanya(q)})}
+render();
+</script>
+</body></html>

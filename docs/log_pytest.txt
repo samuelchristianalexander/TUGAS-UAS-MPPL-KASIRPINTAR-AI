@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/kasirpintar-ai
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 9 items
+
+test_kasir_core.py::test_UT01_hitung_total_tiga_item PASSED              [ 11%]
+test_kasir_core.py::test_UT02_kurangi_stok_jual_2_dari_10 PASSED         [ 22%]
+test_kasir_core.py::test_UT03_login_kata_sandi_salah_ditolak PASSED      [ 33%]
+test_kasir_core.py::test_UT04_jual_melebihi_stok_ditolak PASSED          [ 44%]
+test_kasir_core.py::test_UT05_sinkron_idempoten_tidak_mengurangi_stok_dua_kali PASSED [ 55%]
+test_kasir_core.py::test_UT06_antrean_offline_tersinkron_tanpa_data_ganda PASSED [ 66%]
+test_kasir_core.py::test_UT07_titik_pesan_ulang PASSED                   [ 77%]
+test_kasir_core.py::test_UT08_validasi_qty_tidak_valid[0] PASSED         [ 88%]
+test_kasir_core.py::test_UT08_validasi_qty_tidak_valid[-1] PASSED        [100%]
+
+============================== 9 passed in 0.11s ===============================
